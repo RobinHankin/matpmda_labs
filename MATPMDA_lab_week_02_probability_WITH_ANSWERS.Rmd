@@ -4,9 +4,7 @@ output: html_document
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(include = TRUE) # change to TRUE when rendering solutions; this changes
-                                      # the default visibility (which is overridden by explicitly
-                                      # setting  include=TRUE in chunk options) 
+knitr::opts_chunk$set(include = TRUE) 
 ```
 
 
@@ -20,9 +18,9 @@ that the fuse selected is:
 * less than 13 amps
 
 ```{r}
-10/(10+30+15)       # (a)
-1-10/(10+30+15)     # (b)
-(10+30)/(10+30+15)  # (c)
+10 / (10+30+15)       # (a)
+1 - 10/(10+30+15)     # (b)
+(10+30) / (10+30+15)  # (c)
 ```
  
 ### Question
@@ -116,8 +114,8 @@ injuries
 
 We can display this information more nicely using `kable`:
 
-```{r,echo=FALSE, include=TRUE,results='asis'}
-library(knitr)
+```{r,echo=FALSE, include=TRUE, results='asis'}
+library("knitr")
 kable(injuries)
 ```
 
@@ -126,6 +124,7 @@ players, find the following probabilities by first writing out the
 relevant formula and then computing it using R.
 
 * Probability of an injury being at a game (rather than at training)
+
 ```{asis}
 $p(G)$
 ```
@@ -141,11 +140,11 @@ $$p(T|A) = \frac{p(T\cap A)}{p(A)}$$
 ```
 
 ```{r}
-(injuries[1,1]/n)   / (sum(injuries[1,])/n)
+(injuries[1,1]/n) / (sum(injuries[1,])/n)
 
 
 # alternatively
-66/(66+88)
+66 / (66+88)
 ```
 
 * Probability that an injury was minor, and during a game
@@ -168,7 +167,5 @@ $$p(C|G) = \frac{p(C\cap G)}{p(G)}$$
 (injuries[3,1]/n) / (sum(injuries[,1])/n)
 
 # alternatively
-12/(66+23+12)
+12 / (66+23+12)
 ```
-
-
