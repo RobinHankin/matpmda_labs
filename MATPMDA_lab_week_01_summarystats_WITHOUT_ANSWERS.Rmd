@@ -103,8 +103,6 @@ fish <- c(73.88, 49.24, 38.63, 42.71, 33.36, 59.68, 57.27, 36.86, 59.93,
 2+2
 ```
 
-
-
 * What percentage of the sample are smaller than the legal limit of 30cm?
 
 ```{r}
@@ -119,9 +117,12 @@ fish <- c(73.88, 49.24, 38.63, 42.71, 33.36, 59.68, 57.27, 36.86, 59.93,
 Download the data `global_indicators.csv` from canvas.  This dataset
 contains a range of information about countries.
 
-Open the file in R (`global <- read.csv(file.choose(), header=TRUE)`)
+Open the file in R:
 
-How many countries are represented in this dataset? (Hint: Use \codett{dim(x)})
+`global <- read.csv("global_indicators.csv", sep=",", header=TRUE)`
+
+
+How many countries are represented in this dataset?
 
 ```{r}
 2+2
