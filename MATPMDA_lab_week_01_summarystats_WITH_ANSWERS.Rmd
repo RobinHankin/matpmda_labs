@@ -1,5 +1,5 @@
 ---
-title: "MATPMDA lab, week 2, probability"
+title: "MATPMDA lab, week 2, summary statistics"
 output: html_document
 ---
 
@@ -159,14 +159,18 @@ being below the legal limit of 30cm.
 
 ## Global data
 
-Download the data `global_indicators.csv` from canvas.  This dataset
-contains a range of information about countries.
+Download the data `global_indicators.csv` and key `world_bank.pdf`
+from canvas.  This dataset contains a range of information about
+countries.
 
-Open the file in R (`global <- read.csv(file.choose(), header=TRUE)`)
+Open the file in R:
 
-How many countries are represented in this dataset? (Hint: Use \codett{dim(x)})
+`global <- read.csv("global_indicators.csv", sep=",", header=TRUE)`
+
+How many countries are represented in this dataset? 
 
 ```{r}
+global <- read.csv("global_indicators.csv", sep=",", header=TRUE)
 dim(global)
 nrow(global)
 ```
@@ -187,18 +191,11 @@ These numbers are quite different which suggests that data has a positive skew. 
 ```
 
 What type of graph would be appropriate for displaying the
-relationship between male and female literacy rates?
-Discuss. Construct this graph and describe the relationship shown.
+relationship between HIV and secondary schools?  Discuss. Construct
+this graph and describe the relationship shown.
 
 ```{r}
-plot(global$Female.Literacy.rate, global$Male.Literacy.rate)
-abline(0,1)
-```
-
-What type of graph would be appropriate for displaying the relationship between female literacy across continents? Discuss. Construct this graph and describe the relationship shown.
-
-```{r}
-boxplot(global$Female.Literacy.rate~global$Continents)
+plot(global$HIV, global$SecondarySchool)
 ```
 
 
@@ -210,5 +207,6 @@ continent.
 by(global$LiteracyRate, global$Continent, summary)
 ```
 
-Explore other variables in this dataset using the techniques from this week and last week. 
+Explore other variables in this dataset using the techniques from this
+week and last week.
 

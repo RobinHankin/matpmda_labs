@@ -1,5 +1,5 @@
 ---
-title: "MATPMDA lab, week 2, probability"
+title: "MATPMDA lab, week 2, summary statistics"
 output: html_document
 ---
 
@@ -114,8 +114,9 @@ fish <- c(73.88, 49.24, 38.63, 42.71, 33.36, 59.68, 57.27, 36.86, 59.93,
 
 ## Global data
 
-Download the data `global_indicators.csv` from canvas.  This dataset
-contains a range of information about countries.
+Download the data `global_indicators.csv` and key `world_bank.pdf`
+from canvas.  This dataset contains a range of information about
+countries.
 
 Open the file in R:
 
@@ -139,21 +140,12 @@ on what this tells you about the distribution of the GDP.
 ```
 
 What type of graph would be appropriate for displaying the
-relationship between male and female literacy rates?
-Discuss. Construct this graph and describe the relationship shown.
+relationship between HIV and secondary schools?  Discuss. Construct
+this graph and describe the relationship shown.
 
 ```{r}
 2+2
 ```
-
-What type of graph would be appropriate for displaying the
-relationship between female literacy across continents?
-Discuss. Construct this graph and describe the relationship shown.
-
-```{r}
-2+2
-```
-
 
 Explore the function `by()` in the R help pages. Apply this function
 to explore summary statistics for female literacy rate by
@@ -163,5 +155,6 @@ continent.
 2+2
 ```
 
-Explore other variables in this dataset using the techniques from this week and last week. 
+Explore other variables in this dataset using the techniques from this
+week and last week.
 
