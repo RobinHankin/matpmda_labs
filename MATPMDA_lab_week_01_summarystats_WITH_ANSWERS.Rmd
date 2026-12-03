@@ -1,0 +1,214 @@
+---
+title: "MATPMDA lab, week 2, probability"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(include = TRUE) 
+```
+The following commands will be useful for computing summary statistics:
+
+`
+mean(x)
+median(x)
+table(x)
+diff(range(x))
+sd(x)
+var(x)
+min(x)
+max(x)
+summary(x)
+`
+  
+To explore these commands we will use the `mtcars` dataset.  To see
+the dataset, just type `mtcars` at the command line:
+
+```{r}
+mtcars
+```
+
+* Compute the mean, median, and standard deviation of the variable
+  miles per gallon. Recall that the column of a dataframe can be
+  extracted using `$` i.e., `mtcars$mpg`
+
+```{r}
+summary(mtcars$mpg)
+mean(mtcars$mpg)
+median(mtcars$mpg)
+sd(mtcars$mpg)
+```
+
+
+* Construct a histogram of the horsepower of the vehicles in the
+  dataset.  Given the shape of your histogram, will the mean be
+  greater than, less than or approximately equal to the median?
+  Estimate the median from your graph, then verify your answer using
+  R.
+
+
+```{asis}
+The histogram is right skewed, so the mean will be higher
+than the median.  Since there are 32 values, it will be the mean of
+the 16th and 17th values. In the histogram (with default settings),
+there are 9 values in the first category and 10 in the second. This
+means that values 16 and 17 will value in the second category and
+therefore will be between 100 and 150. The median will be between 100
+and 150.
+```
+
+```{r}
+hist(mtcars$hp)
+sort(mtcars$hp)
+summary(mtcars$hp)
+```
+
+* The cars in the sample have either 3, 4 or 5 gears. Find the mean,
+  median and mode of this variable.
+
+```{r}
+summary(mtcars$gear)
+median(mtcars$gear)
+mean(mtcars$gear)
+table(mtcars$gear)
+```
+
+```{asis}
+The mean is 3.6875 gears, the median is 4 gears and the mode is 3 gears.
+Note `mode(x)` does not give the statistical mode.
+```
+
+
+* Compute the range of the variable weight
+
+```{r}
+range(mtcars$wt)
+diff(range(mtcars$wt))
+max(mtcars$wt)-min(mtcars$wt)
+```
+
+
+# Data Analysis
+
+* The following data contains the lengths of snapper (a "snapper" is a
+  kind of fish in New Zealand; this data is simulated) from the
+  Hauraki Gulf in centimetres.
+
+```{r}
+fish <- c(73.88, 49.24, 38.63, 42.71, 33.36, 59.68, 57.27, 36.86, 59.93, 
+70.21, 52.86, 47.28, 38.17, 72.27, 33.62, 55.57, 57.59, 66.18, 46.67, 
+75.72, 48.88, 61.81, 45.97, 59.99, 57.20, 37.50, 48.32, 89.96, 56.52, 
+31.90, 36.00, 70.52, 50.23, 63.35, 55.44, 60.59, 53.75, 45.11, 55.89, 
+14.17, 42.99, 63.18, 35.71, 60.33, 73.51, 62.29, 33.22, 33.63, 39.77, 
+50.10, 31.64, 43.83, 20.01, 60.02, 42.83, 61.72, 7.13, 47.30, 36.40, 
+50.96, 79.43, 51.49, 62.68, 39.45, 61.05, 63.71, 37.07, 60.28, 57.60, 
+25.73, 43.71, 53.12, 59.01, 50.66, 46.63, 59.19, 58.80, 66.83, 39.27, 
+43.72, 58.81, 56.67, 52.80, 73.57, 62.87, 39.48, 42.64, 27.04, 25.15, 
+38.51, 38.34, 55.12, 86.48, 31.82, 49.17, 41.99, 50.10, 56.84, 44.04, 
+48.30)
+```
+
+* How many snapper lengths are represented in the dataset?
+
+```{r}
+length(fish)
+```
+
+* What type/s of graph would be appropriate for representing this data?
+
+```{asis}
+The snapper lengths are numeric variables so we want to choose a graph
+which displays this type of data.  A number of graphs could be
+appropriate here, for example stem and leaf, boxplot or histogram.
+These graphs will all show the distribution of the data, which can be
+useful for identifying outliers and skewness.  Outliers will be
+explicitly identified in the boxplot only.
+```
+
+
+* Construct a histogram of the fish data. Is the data symmetric? Are there any outliers?
+
+```{r}
+hist(fish)
+```
+
+
+```{asis}
+The boxplot looks roughly symmetrical. There may be an outlier (approx
+7cm) as this data point is a long way from the rest of the data. This
+value skews the data in a negative direction.  The boxplot will
+confirm whether this data point is an outlier according to the
+criteria 1.5IQR above/below the upper/lower fence.
+```
+
+* What percentage of the sample are smaller than the legal limit of 30cm?
+
+```{r}
+ table(fish<30)
+```
+
+* Write three sentences describing this dataset.
+
+```{asis}
+A sample of 100 snapper from the Hauraki Gulf were measured and it was
+found that their lengths ranged from 7.13cm up to 89.96cm. The snapper
+lengths appear to be approximately symmetrical with a very similar
+mean (50.47cm) and median (50.44cm).  This data suggests that snapper
+in the Hauraki Gulf are varied in their size, with approximately 6\%
+being below the legal limit of 30cm.
+```
+
+## Global data
+
+Download the data `global_indicators.csv` from canvas.  This dataset
+contains a range of information about countries.
+
+Open the file in R (`global <- read.csv(file.choose(), header=TRUE)`)
+
+How many countries are represented in this dataset? (Hint: Use \codett{dim(x)})
+
+```{r}
+dim(global)
+nrow(global)
+```
+
+What type of graph would be appropriate for displaying the GDP
+variable? Discuss. Construct this graph and describe what it shows.
+
+Compute the mean and median GDP. Compare the two numbers and comment
+on what this tells you about the distribution of the GDP.
+
+```{r}
+mean(global$GDP, na.rm=TRUE)
+median(global$GDP, na.rm=TRUE)
+```
+
+```{asis}
+These numbers are quite different which suggests that data has a positive skew. This is confirmed by the histogram/boxplot constructed above.
+```
+
+What type of graph would be appropriate for displaying the
+relationship between male and female literacy rates?
+Discuss. Construct this graph and describe the relationship shown.
+
+```{r}
+plot(global$Female.Literacy.rate, global$Male.Literacy.rate)
+abline(0,1)
+```
+
+What type of graph would be appropriate for displaying the relationship between female literacy across continents? Discuss. Construct this graph and describe the relationship shown.
+
+```{r}
+boxplot(global$Female.Literacy.rate~global$Continents)
+```
+
+
+Explore the function `by()` in the R help pages. Apply this function
+to explore summary statistics for female literacy rate by
+continent.
+
+```{r}
+by(global$LiteracyRate, global$Continent, summary)
+```
+
+Explore other variables in this dataset using the techniques from this week and last week. 
+
